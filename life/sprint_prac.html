@@ -122,6 +122,17 @@ details.c30[open]>summary::after{transform:rotate(180deg);color:var(--cy)}
 .fstep.yw .fb{background:var(--yl);color:var(--yw)}
 .mem{background:var(--yl);border:1px solid #ebd99f;padding:7px 10px;border-radius:8px;font-size:.86em;margin:8px 0 4px;line-height:1.55}
 .mem b{color:var(--yw)}
+
+.mx th,.mx td{text-align:center;padding:6px 5px;font-size:.78em}
+.mx th:first-child,.mx td:first-child{text-align:left;font-weight:700;white-space:nowrap}
+.mx .dot{color:var(--cy);font-weight:900;font-size:1.05em}
+.mx .no{color:var(--mt)}
+.mx .hi{background:#fdf3f2;color:var(--rd);font-weight:800}
+.tl{display:flex;flex-direction:column;gap:5px;margin:6px 0}
+.tl-row{display:grid;grid-template-columns:5.2em 1fr;gap:8px;align-items:baseline;border:1px solid var(--cd);border-radius:7px;padding:6px 9px;background:var(--sf);font-size:.84em;line-height:1.5}
+.tl-row.new{background:#fcf6f5;border-color:#e6c6c2}
+.tl-yr{font-weight:800;color:var(--cy);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tl-row.new .tl-yr{color:var(--rd)}
 @media(max-width:390px){.vs{grid-template-columns:1fr}}
 @media(max-width:600px){td:nth-child(2):not(:last-child){min-width:7em}}
 @media(max-width:420px){.math{grid-template-columns:1fr;gap:4px}.math div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:6px 12px;text-align:left}.math b{font-size:1.1em}.bar{grid-template-columns:8.2em 1fr 2.6em}}
@@ -165,20 +176,27 @@ details.c30[open]>summary::after{transform:rotate(180deg);color:var(--cy)}
   <details class="c30" open>
     <summary><span class="cno">1</span><span class="ctit">年金死亡率時期對照＆利變陷阱<span class="csub">94 前 110%｜94–101 責準金 90% vs 保費自訂</span></span></summary>
     <div class="c30-bd">
-      <div class="flow">
-        <div class="fstep yw"><span class="fb">94 年以前</span><span>給付開始日在 94 年以前之利變年金算保費 → 可能引用 <b>110%</b></span></div>
-        <div class="fstep"><span class="fb">94/1–101/6</span><span><b>利變年金・算責任準備金</b> → 年金生命表死亡率 <b>90%</b></span></div>
-        <div class="fstep"><span class="fb">94/1–101/6</span><span><b>傳統年金・算保險費</b> → <b>各公司</b>依主管機關規定<b>自行訂定</b></span></div>
-      </div>
       <div class="tbl"><table>
-        <tr><th>最常考細節</th><th>正解</th></tr>
-        <tr><td>利變／固定年金身故給付</td><td>兩者都是<b>保單價值準備金</b>（寫「解約金」必錯）</td></tr>
-        <tr><td>利變年金甲型給付開始換算</td><td>預定利率＋年金生命表＋年齡 ＝ <b>以上皆是</b></td></tr>
-        <tr><td>利變年金紅利</td><td>累積期甲乙型都無紅利；<b>甲型給付期可分紅</b>（寫「僅採不分紅」錯）</td></tr>
-        <tr><td>保證期間年金／示範條款</td><td>受益人可申請<b>貼現提前</b>給付；示範條款含利變、即期、遞延（<b>不含人壽</b>）</td></tr>
+        <tr><th>時期</th><th>利變・責準金</th><th>利變・保費</th><th>傳統・保費</th></tr>
+        <tr><td><b>94 年以前</b><br><span class="small">(93/12/31 前)</span></td><td>—</td><td>可能用 <b>110%</b></td><td><b>非 90%</b><br><span class="small">(100–120%)</span></td></tr>
+        <tr><td><b>94/1 – 101/6</b></td><td>年金生命表 <b>90%</b></td><td>—</td><td><b>各公司自行訂定</b></td></tr>
+        <tr><td><b>101/7/1 起</b></td><td><b>第二回年金生命表 100%</b></td><td>—</td><td>—</td></tr>
       </table></div>
-      <div class="mem"><b>圖像記法：</b>看到年金題先圈兩字——問「責任準備金」看 <b>90%</b>，問「傳統保費」是<b>公司自訂</b>，問「94 年前」抓 <b>110%</b>。</div>
-      <p class="go"><a href="drill.html?q=614,613,601,579,423,598,621,624&n=考前30分-年金死亡率與利變&m=quiz">刷這組 8 題</a></p>
+      <div class="tbl"><table class="mx">
+        <tr><th>四率因子</th><th>壽險保費</th><th>責準金</th><th>利變累積</th><th>甲型給付</th><th>乙型給付</th></tr>
+        <tr><td>預定死亡率</td><td class="dot">●</td><td class="dot">●</td><td class="no">—</td><td class="dot">●</td><td class="no">—</td></tr>
+        <tr><td>預定利率</td><td class="dot">●</td><td class="dot">●</td><td class="no">—</td><td class="dot">●</td><td class="no">—</td></tr>
+        <tr><td>營業／附加費</td><td class="dot">●</td><td class="hi">—</td><td class="dot">●</td><td class="no">—</td><td class="hi">—</td></tr>
+        <tr><td>宣告利率</td><td class="no">—</td><td class="no">—</td><td class="dot">●</td><td class="hi">—</td><td class="dot">●</td></tr>
+      </table></div>
+      <div class="tbl"><table>
+        <tr><th>其他高頻細節</th><th>正解</th></tr>
+        <tr><td>利變／固定年金身故給付</td><td>兩者皆為<b>保單價值準備金</b>（寫「解約金」錯）</td></tr>
+        <tr><td>利變甲型給付期紅利</td><td>累積期都無紅利；<b>甲型給付期可分紅</b>（寫「僅採不分紅」錯）</td></tr>
+        <tr><td>保證期間／示範條款</td><td>可申請<b>貼現提前</b>；示範條款含利變、即期、遞延（<b>不含人壽</b>）</td></tr>
+      </table></div>
+      <div class="mem"><b>看表口訣：</b>上表看格子位置——94 前抓 <b>110%</b>、94–101 利變責準金 <b>90%</b>、傳統保費<b>公司自訂</b>、101/7 起<b>第二回 100%</b>；下表紅格記三個「沒有」：責準金無費用、甲型無宣告、乙型無附加費。</div>
+      <p class="go"><a href="drill.html?q=600,601,602,613,614,615,579,423,598,621,624&n=考前30分-年金時期矩陣與四率&m=quiz">刷這組 11 題</a></p>
     </div>
   </details>
 
@@ -224,23 +242,28 @@ details.c30[open]>summary::after{transform:rotate(180deg);color:var(--cy)}
   <details class="c30">
     <summary><span class="cno">4</span><span class="ctit">責任準備金 3 兄弟＆生命表<span class="csub">無差額準備金、死＋利不含費用、三回分男女</span></span></summary>
     <div class="c30-bd">
-      <div class="vs">
-        <div class="va">
-          <div class="vt">責任準備金核心</div>
-          ・保險法 3 種：<b>賠款、未滿期保費、特別</b>（<b>無差額</b>準備金）<br>
-          ・提存因子：<b>預定死亡率＋預定利率</b>（不含營業費用率）<br>
-          ・傳統險投資風險由<b>公司承擔</b>（非保戶）
-        </div>
-        <div class="vb">
-          <div class="vt">提存制＆生命表</div>
-          ・壽險（除生存）：<b>25 年滿期生死合</b>修正制（<b>88 年</b>起）<br>
-          ・健康：<b>一年定期</b>｜年金：<b>平衡準備金</b><br>
-          ・生命表目的：<b>提存責準金＋公平釐訂費率</b><br>
-          ・<b>第三回</b>首度分男女（78/6）；<b>第五回</b>由<b>保發中心</b>編製
-        </div>
-      </div>
-      <div class="mem"><b>圖像記法：</b>「三種準備金沒有差額，提存只看死亡率與利率、不看費用」；壽險 25 生死合、健康一年定期、年金要平衡。</div>
-      <p class="go"><a href="drill.html?q=1100,872,1102,834,854,846,691,1099&n=考前30分-準備金與生命表&m=quiz">刷這組 8 題</a></p>
+      <div class="tbl"><table>
+        <tr><th>險種</th><th>最低責任準備金提存制</th><th>備註／排除</th></tr>
+        <tr><td>人壽保險（>1 年）</td><td><b>25 年滿期生死合險修正制</b></td><td>民國 <b>88 年</b>起；<b>排除生存保險</b></td></tr>
+        <tr><td>純保費＞20 年終身</td><td><b>20 年繳費終身保險修正制</b></td><td>民國 <b>95/1/1</b> 起</td></tr>
+        <tr><td>健康保險</td><td><b>一年定期修正制</b></td><td>—</td></tr>
+        <tr><td>年金保險</td><td><b>平衡準備金制</b></td><td>—</td></tr>
+        <tr><td>利變型人壽保險</td><td><b>主管機關另訂</b></td><td>—</td></tr>
+      </table></div>
+      <div class="tbl"><table class="mx">
+        <tr><th>準備金／生命表對照</th><th>包含（●）</th><th>不含／關鍵答案</th></tr>
+        <tr><td>保險法責任準備金</td><td class="dot">賠款、未滿期、特別</td><td class="hi">不含差額準備金</td></tr>
+        <tr><td>經驗生命表目的</td><td class="dot">提存責準金、釐訂費率</td><td class="hi">非計算解約金基礎</td></tr>
+        <tr><td>重要生命表回次</td><td class="dot">三回(78分男女) / 四回(93)</td><td><b>五回</b>(101/7 保發中心) / <b>六回</b>(現行)</td></tr>
+      </table></div>
+      <div class="tbl"><table class="mx">
+        <tr><th>各險種原則</th><th>壽險</th><th>年金</th><th>實支健康</th><th>日額健康</th><th>傷害險</th></tr>
+        <tr><td>損害填補／分攤</td><td class="no">—</td><td class="no">—</td><td class="dot">●</td><td class="no">—</td><td class="no">—</td></tr>
+        <tr><td>保險代位權</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="no">—</td></tr>
+        <tr><td>114/6 免強制執行</td><td class="no">門檻內</td><td class="no">—</td><td class="dot">●</td><td class="dot">●</td><td class="dot">●</td></tr>
+      </table></div>
+      <div class="mem"><b>看表口訣：</b>三種準備金沒有差額；只有實支實付健康險適用損害填補與分攤，人身保險一律不得代位；健康、傷害、小額終老全面免強制執行。</div>
+      <p class="go"><a href="drill.html?q=1100,1102,1104,872,834,843,844,845,847,852,854,846,691,1099&n=考前30分-準備金與生命表矩陣&m=quiz">刷這組 14 題</a></p>
     </div>
   </details>
 
@@ -265,6 +288,36 @@ details.c30[open]>summary::after{transform:rotate(180deg);color:var(--cy)}
       </div>
       <div class="mem"><b>圖像記法：</b>經紀人幫保戶、代理人幫公司；團險原因／目的／基礎題「以上皆是」命中高；外溢保單保費採「個人化」而非總體考量。</div>
       <p class="go"><a href="drill.html?q=1053,1057,1060,1066,1107,1064,680,686,706,743,737,904,901,895,972,947,968&n=考前30分-團險風管與商品&m=quiz">刷這組 17 題</a></p>
+    </div>
+  </details>
+  <details class="c30">
+    <summary><span class="cno">年</span><span class="ctit">全題庫＋新法 完整年代座標軸（民國 51 → 114 年）<span class="csub">所有年份事件一次串成線，不跨章搞混</span></span></summary>
+    <div class="c30-bd">
+      <div class="tl">
+        <div class="tl-row"><span class="tl-yr">民國 51 年</span><span>台灣<b>民營壽險業</b>開始</span></div>
+        <div class="tl-row"><span class="tl-yr">民國 56 年</span><span>一律不得再簽發 <b>5 年期以下</b>各種生存保險</span></div>
+        <div class="tl-row"><span class="tl-yr">民國 75 年</span><span>開放<b>美商</b>壽險公司在台設立<b>分公司</b></span></div>
+        <div class="tl-row"><span class="tl-yr">民國 78/6</span><span><b>第三回</b>經驗生命表：國內<b>首度分男、女</b>；保費以死亡率 <b>90%</b> 為基礎</span></div>
+        <div class="tl-row"><span class="tl-yr">民國 81 年</span><span>核准國內新保險公司成立；保單紅利＝<b>利差＋死差</b>；保險法 §64 修正採<b>從舊從輕</b></span></div>
+        <div class="tl-row"><span class="tl-yr">民國 82 年</span><span>4/15《<b>保險業務員管理規則</b>》實施；台灣進入<b>高齡化社會</b>（65 歲以上 ≥ 7%）</span></div>
+        <div class="tl-row"><span class="tl-yr">民國 84/3</span><span>實施<b>全民健康保險</b>（84 年 3 月 1 日）</span></div>
+        <div class="tl-row"><span class="tl-yr">民國 85 年</span><span>准許外商設立<b>子公司</b>經營保險業務</span></div>
+        <div class="tl-row"><span class="tl-yr">民國 88 年</span><span>壽險最低責準金改採 <b>25 年滿期生死合險修正制</b>（除生存險）；躉繳與分期期滿解約金＝保價金</span></div>
+        <div class="tl-row"><span class="tl-yr">民國 91 年</span><span>完成<b>第四回</b>經驗生命表</span></div>
+        <div class="tl-row"><span class="tl-yr">民國 92 年</span><span>開始銷售<b>不分紅</b>人壽保單；計算保費率之生命表<b>得自行決定</b></span></div>
+        <div class="tl-row"><span class="tl-yr">民國 93 年</span><span>1/1 責準金改採<b>第四回</b>生命表；<b>停賣</b>傳統強制分紅保單；分紅改依<b>該險經營損益</b></span></div>
+        <div class="tl-row"><span class="tl-yr">民國 94 前</span><span>93/12/31 前傳統年金保費基礎<b>非 90%</b>；94 前利變年金保費可能用 <b>110%</b></span></div>
+        <div class="tl-row"><span class="tl-yr">94/1–101/6</span><span>利變年金責準金＝死亡率 <b>90%</b>；傳統年金保費＝<b>各公司自行訂定</b></span></div>
+        <div class="tl-row"><span class="tl-yr">民國 95/1</span><span>純保費大於 20 年終身壽險改採 <b>20 年繳費終身修正制</b>；<b>最低稅負制</b>保單起算日</span></div>
+        <div class="tl-row"><span class="tl-yr">民國 97/10</span><span><b>國民年金</b>開辦（97/10/1；納保 25–65 歲、給付請求權 5 年）</span></div>
+        <div class="tl-row"><span class="tl-yr">民國 99/9</span><span>傳統型個人壽險須提供不低於 <b>3 日審閱期</b>（99/9/1 後）</span></div>
+        <div class="tl-row"><span class="tl-yr">民國 101/7</span><span>責準金改採<b>第五回經驗生命表</b>（保發中心編）；利變年金責準金改採<b>第二回年金生命表 100%</b></span></div>
+        <div class="tl-row"><span class="tl-yr">民國 110/7</span><span>現行壽險責任準備金改採<b>第六回經驗生命表</b></span></div>
+        <div class="tl-row new"><span class="tl-yr">民國 112 年</span><span>民法成年下修 <b>18 歲</b>；個資法重罰修法（逕行罰 2–200 萬、情節重大 <b>15–1,500 萬</b>）</span></div>
+        <div class="tl-row new"><span class="tl-yr">民國 113 年</span><span>遺產稅免稅額 <b>1,333 萬</b>、最低稅負 <b>3,740 萬／750 萬</b>；實支實付改<b>正本理賠</b></span></div>
+        <div class="tl-row new"><span class="tl-yr">民國 114 年</span><span>遺產稅級距 <b>5,621 萬／1 億 1,242 萬</b>；6 月保險法大修（健康／傷害／小額終老<b>免強制執行</b>、<b>介入權 3 個月</b>）</span></div>
+      </div>
+      <p class="go"><a href="drill.html?q=111,445,536,600,601,602,613,614,615,628,843,844,845,847,852,853,854,859,880,939,940,941,945,1009,1028,1030,1031,1097,1102,1104&n=考前30分-全題庫年代大事表&m=quiz">刷全庫年代題 30 題</a></p>
     </div>
   </details>
 </div>
