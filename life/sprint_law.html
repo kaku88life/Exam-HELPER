@@ -89,6 +89,40 @@ td:first-child{white-space:nowrap}
 .segs a.on{background:var(--cy);color:#fff;border-color:var(--cy);font-weight:700}
 .foot{text-align:center;font-size:.7em;color:var(--mt);margin:22px 0;line-height:1.9}
 a{color:var(--cy)}
+.c30-box{background:#f9fcfb;border:1.5px solid var(--cy);border-radius:12px;padding:11px 12px;margin:8px 0 16px}
+.c30-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.c30-bar .sub{font-size:.78em;color:var(--mt)}
+.c30-tog{border:1px solid var(--cy);background:var(--sf);color:var(--cy);border-radius:999px;padding:5px 11px;font:inherit;font-size:.78em;font-weight:700;cursor:pointer;min-height:32px}
+.c30-tog:active{background:var(--ac2)}
+details.c30{background:var(--sf);border:1px solid var(--cd);border-radius:9px;margin:7px 0;overflow:hidden}
+details.c30>summary{list-style:none;cursor:pointer;padding:10px 11px;display:flex;align-items:center;gap:8px;font-size:.88em;font-weight:700;line-height:1.4;min-height:44px}
+details.c30>summary::-webkit-details-marker{display:none}
+details.c30>summary .cno{flex:0 0 auto;background:var(--cy);color:#fff;border-radius:6px;min-width:1.65em;height:1.65em;display:inline-flex;align-items:center;justify-content:center;font-size:.82em;font-weight:800}
+details.c30>summary .ctit{flex:1;min-width:0}
+details.c30>summary .csub{display:block;font-size:.76em;font-weight:400;color:var(--mt);margin-top:1px}
+details.c30>summary::after{content:"▾";flex:0 0 auto;color:var(--mt);font-size:1em;transition:transform .15s}
+details.c30[open]>summary{border-bottom:1px solid var(--cd);background:#f7faf9}
+details.c30[open]>summary::after{transform:rotate(180deg);color:var(--cy)}
+.c30-bd{padding:10px 11px;font-size:.85em}
+.c30-bd .tbl{margin:6px 0}
+.c30-bd td:first-child{white-space:normal}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:6px 0}
+.vs>div{border:1px solid var(--cd);border-radius:8px;padding:8px 9px;background:var(--sf);font-size:.88em;line-height:1.55}
+.vs .va{border-top:3px solid var(--cy)}
+.vs .vb{border-top:3px solid var(--yw)}
+.vs .vc{border-top:3px solid var(--rd)}
+.vs .vt{font-weight:800;font-size:.92em;margin-bottom:4px;color:var(--tx)}
+.vs .va .vt{color:var(--cy)}
+.vs .vb .vt{color:var(--yw)}
+.vs .vc .vt{color:var(--rd)}
+.flow{display:flex;flex-direction:column;gap:6px;margin:6px 0}
+.fstep{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--cd);border-radius:8px;padding:7px 9px;background:var(--sf);font-size:.88em;line-height:1.5}
+.fstep .fb{flex:0 0 auto;background:var(--ac2);color:var(--cy);font-weight:800;border-radius:6px;padding:2px 7px;font-size:.86em;white-space:nowrap}
+.fstep.warn .fb{background:var(--rd2);color:var(--rd)}
+.fstep.yw .fb{background:var(--yl);color:var(--yw)}
+.mem{background:var(--yl);border-left:3px solid var(--yw);padding:7px 10px;border-radius:0 7px 7px 0;font-size:.86em;margin:8px 0 4px;line-height:1.55}
+.mem b{color:var(--yw)}
+@media(max-width:390px){.vs{grid-template-columns:1fr}}
 @media(max-width:600px){td:nth-child(2):not(:last-child){min-width:7em}}
 @media(max-width:420px){.math{grid-template-columns:1fr;gap:4px}.math div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:6px 12px;text-align:left}.math b{font-size:1.1em}.bar{grid-template-columns:8.2em 1fr 2.6em}}
 </style>
@@ -118,6 +152,150 @@ a{color:var(--cy)}
   </div>
   <button type="button" class="ghost" id="reset">清除作答</button>
   <span class="small" id="total"></span>
+</div>
+
+<!-- 考前30分鐘看這些 -->
+<h2 id="cram30">⚡ 考前 30 分鐘看這些<span class="n">法規 7 大高頻易混考點 · 圖表與口訣總整理</span></h2>
+<div class="c30-box" id="cram30-box">
+  <div class="c30-bar">
+    <span class="sub">點卡片展開對照表與口訣，可直接一鍵刷該組題目</span>
+    <button type="button" class="c30-tog" onclick="(function(b){var ds=document.querySelectorAll('#cram30-box details.c30');var open=[].some.call(ds,function(d){return !d.open});ds.forEach(function(d){d.open=open});b.textContent=open?'全部收合':'全部展開'})(this)">全部展開</button>
+  </div>
+
+  <details class="c30" open>
+    <summary><span class="cno">1</span><span class="ctit">當事人 vs 關係人＆誰能指定受益人<span class="csub">活著領的限本人、死了領的才指定他人</span></span></summary>
+    <div class="c30-bd">
+      <div class="vs">
+        <div class="va">
+          <div class="vt">契約角色切開</div>
+          ・<b>當事人</b>＝<b>要保人＋保險人</b><br>
+          ・<b>關係人</b>＝<b>被保險人＋受益人</b><br>
+          ・無保險利益 → 契約<b>失其效力</b><br>
+          ・甲把公司委託乙經營 → <b>甲對乙</b>有保險利益
+        </div>
+        <div class="vb">
+          <div class="vt">受益人與繼承</div>
+          ・<b>不可指定他人</b>：<b>失能、醫療、年金</b>（活著領的給被保險人本人）<br>
+          ・團險身故受益人＝<b>被保險人之家屬</b><br>
+          ・年金未支領餘額<b>不得</b>作為遺產<br>
+          ・限定繼承<b>不需</b>法院同意（程序完備即可）
+        </div>
+      </div>
+      <div class="mem"><b>圖像記法：</b>簽約付錢的「要保人＋保險人」才是當事人；活著領的錢給本人，死了領的才指定受益人且不列入遺產。</div>
+      <p class="go"><a href="drill.html?q=29,6,95,94,60,72,52,62&n=考前30分-受益人與保險利益&m=quiz">刷這組 8 題</a></p>
+    </div>
+  </details>
+
+  <details class="c30">
+    <summary><span class="cno">2</span><span class="ctit">業務員管理規則：登錄、異動、通知誰<span class="csub">登錄找公司不找公會、死亡給付比率隨高齡遞減</span></span></summary>
+    <div class="c30-bd">
+      <div class="flow">
+        <div class="fstep"><span class="fb">登錄在哪</span><span>壽險公司、保代／保經公司、兼營銀行（<b>不是壽險公會</b>）</span></div>
+        <div class="fstep"><span class="fb">轉任／離職</span><span>轉任由新公司辦理<b>重新登錄</b>；離職手續公司無故不辦 → 向<b>商業公會</b>申請處理</span></div>
+        <div class="fstep warn"><span class="fb">停招／撤銷</span><span>應通知<b>業務員本人＋有關公會</b>（非主管機關、非刊登公報）</span></div>
+        <div class="fstep yw"><span class="fb">商品與費用</span><span>外幣非投資型須<b>登錄中</b>才能報考；死亡給付對保價金最低比率隨高齡<b>遞減</b>；佣金不超<b>附加費用</b></span></div>
+      </div>
+      <div class="mem"><b>圖像記法：</b>登錄找公司、受處分通知「本人＋公會」、離職卡關找「商業公會」；保價金最低比率年紀越大越低。</div>
+      <p class="go"><a href="drill.html?q=102,103,119,155,185,109,532&n=考前30分-業務員管理規則&m=quiz">刷這組 7 題</a></p>
+    </div>
+  </details>
+
+  <details class="c30">
+    <summary><span class="cno">3</span><span class="ctit">稅法算術：逐人封頂＋現行遺產稅速查<span class="csub">保費 2.4 萬逐人砍＋健保全額；團險每人 2,000；遺產免稅 1,333 萬</span></span></summary>
+    <div class="c30-bd">
+      <div class="vs">
+        <div class="va">
+          <div class="vt">綜所稅＆團險（逐人封頂）</div>
+          ・人身保費每人上限 <b>2.4 萬</b>；<b>健保全額</b>另計<br>
+          ・例：父 3 萬、母 3 萬、長子 2.5 萬、次子 1.2 萬＋4 人健保各 1 萬 → 2.4＋2.4＋2.4＋1.2＋4＝<b>12.4 萬</b><br>
+          ・團險每人每月 <b>2,000</b>：3000/2000/1000 → 2,000＋2,000＋1,000＝<b>5,000</b><br>
+          ・<b>勞保＋健保</b>可全額列費用不算薪資
+        </div>
+        <div class="vb">
+          <div class="vt">114–115 遺產稅＆最低稅負</div>
+          ・遺產免稅額 <b>1,333 萬</b>（級距 5,621 萬／1 億 1,242 萬）<br>
+          ・扣除額：配偶 <b>553 萬</b>、父母／喪葬 <b>138 萬</b>、卑親屬／兄弟姊妹 <b>56 萬</b>（未滿 18 歲每年加扣 56 萬）、重度身障 <b>693 萬</b><br>
+          ・最低稅負：死亡給付免計 <b>3,740 萬</b>／基本所得免稅 <b>750 萬</b>
+        </div>
+      </div>
+      <div class="mem"><b>圖像記法：</b>保費和團險算術一律「每人先砍到上限，最後才相加」；健保不受 2.4 萬上限；滿期、醫療、死亡、紅利一定條件下都免稅。</div>
+      <p class="go"><a href="drill.html?q=238,241,248,514,515,513&n=考前30分-稅法算術&m=quiz">刷這組 6 題</a></p>
+    </div>
+  </details>
+
+  <details class="c30">
+    <summary><span class="cno">4</span><span class="ctit">展期定期 vs 減額繳清 vs 復效<span class="csub">名字沒有的那個不變；6 個月內復效扣危險保費</span></span></summary>
+    <div class="c30-bd">
+      <div class="vs">
+        <div class="va">
+          <div class="vt">展期定期 vs 減額繳清</div>
+          ・<b>展期定期</b>：保額<b>不變</b>、期間<b>縮短</b>、不必再繳<br>
+          ・<b>減額繳清</b>：保額<b>減少</b>、期間<b>不變</b><br>
+          ・兩者前提：累積達有<b>保單價值準備金</b>（非解約金、非紅利）
+        </div>
+        <div class="vb">
+          <div class="vt">停效復效＆終止</div>
+          ・停效 <b>6 個月內</b>復效：扣除停效期間之<b>危險保險費</b><br>
+          ・復效保費按<b>原投保年齡</b>；屆滿前至少 <b>3 個月</b>通知<br>
+          ・保險人破產：破產宣告<b>當日</b>終止<br>
+          ・契約<b>終止後不能恢復</b>原契約（停效才可復效）
+        </div>
+      </div>
+      <div class="mem"><b>圖像記法：</b>「展期」沒提保額所以<b>保額不變</b>，「減額」沒提期間所以<b>期間不變</b>；停效 6 個月內扣的是「危險保險費」。</div>
+      <p class="go"><a href="drill.html?q=390,392,357,361,371,305,508&n=考前30分-展期減額復效&m=quiz">刷這組 7 題</a></p>
+    </div>
+  </details>
+
+  <details class="c30">
+    <summary><span class="cno">5</span><span class="ctit">高頻數字與期限時間軸（由短到長）<span class="csub">10 日撤銷 → 15 日預收 → 30/60 日評議 → 3 個月 → 45%</span></span></summary>
+    <div class="c30-bd">
+      <div class="flow">
+        <div class="fstep"><span class="fb">10 日</span><span>契約撤銷：收到保單<b>翌日</b>起算；適用個人<b>二年期以上</b>人身保險</span></div>
+        <div class="fstep"><span class="fb">15 日 / 2 週</span><span>預收年金保費 <b>15 日</b>未表示＝同意承保｜團險續保通知為屆滿<b>二週前</b></span></div>
+        <div class="fstep"><span class="fb">30 日 / 60 日</span><span>金融消費申訴業者 <b>30 日</b>內處理｜不服結果 <b>60 日</b>內申請評議</span></div>
+        <div class="fstep"><span class="fb">1 個月 / 2 年</span><span>違反告知解除權：知悉後 <b>1 個月</b>、訂約後 <b>2 年</b>不行使即消滅</span></div>
+        <div class="fstep"><span class="fb">3 個月</span><span>復效期限屆滿前至少 <b>3 個月</b>通知要保人</span></div>
+        <div class="fstep yw"><span class="fb">5 年 / 25–65 歲</span><span>國民年金給付請求權 <b>5 年</b>；納保年齡 <b>25 歲以上未滿 65 歲</b>（97/10/1 開辦）</span></div>
+        <div class="fstep warn"><span class="fb">15% / 30% / 45%</span><span>傷害險 1 個月短期費率 <b>15%</b>｜不動產投資上限 <b>30%</b>｜國外投資上限 <b>45%</b></span></div>
+      </div>
+      <div class="mem"><b>圖像記法：</b>期限由短到長一路記：10 天反悔、15 天預收、30 天業者回、60 天找評議、3 個月前提醒復效；資金上限不動產 30%、國外 45%。</div>
+      <p class="go"><a href="drill.html?q=433,456,471,361,524,570,1064,899,628,630,632,633&n=考前30分-數字與期限&m=quiz">刷這組 12 題</a></p>
+    </div>
+  </details>
+
+  <details class="c30">
+    <summary><span class="cno">6</span><span class="ctit">保戶權益四法（金消、個資、消保）<span class="csub">酬金報董理事會、評議核可＝確定判決、懲罰 3 倍以下</span></span></summary>
+    <div class="c30-bd">
+      <div class="tbl"><table>
+        <tr><th>法規考點</th><th>正解</th></tr>
+        <tr><td>業務人員酬金制度提報</td><td><b>董（理）事會</b>通過</td></tr>
+        <tr><td>金融消費者<b>不含</b></td><td>專業投資機構、一定財力／專業能力自然人</td></tr>
+        <tr><td>評議書經法院核可後</td><td><b>不得</b>再起訴、<b>不得</b>再申請評議；但有無效原因<b>仍可</b>提訴</td></tr>
+        <tr><td>金消法懲罰性賠償</td><td>故意 <b>3 倍以下</b>、過失 <b>1 倍以下</b>（寫「三倍以上」錯）</td></tr>
+        <tr><td>定型化契約／消費資訊</td><td>企業經營者<b>單方</b>預先擬定；充實消費資訊＝業者、消費者、政府<b>以上皆是</b></td></tr>
+        <tr><td>個資法非公務機關蒐集</td><td>特定目的 <b>＋</b> 法定情形之一（如學術研究且無害當事人）</td></tr>
+      </table></div>
+      <div class="mem"><b>圖像記法：</b>評議經法院核可就等於確定判決（不能重告、不能重評議，但有無效事由仍可救濟）；懲罰性賠償記「以下」不是「以上」。</div>
+      <p class="go"><a href="drill.html?q=462,463,474,476,482,516,471&n=考前30分-保戶權益四法&m=quiz">刷這組 7 題</a></p>
+    </div>
+  </details>
+
+  <details class="c30">
+    <summary><span class="cno">7</span><span class="ctit">契約效力與保險法總則易錯題<span class="csub">合作社必分紅、違背特約仍可解除、§105 須書面</span></span></summary>
+    <div class="c30-bd">
+      <div class="tbl"><table>
+        <tr><th>考點</th><th>正解</th></tr>
+        <tr><td>年齡不實、保費少繳</td><td>要求<b>補足</b>短繳保費</td></tr>
+        <tr><td>保險業受接管期間可限制</td><td>新業務、契約變更、終止、保單借款 <b>全部</b></td></tr>
+        <tr><td>分紅保單</td><td><b>合作社</b>以參加紅利為限；<b>公司</b>可分可不分；計算方式須明訂</td></tr>
+        <tr><td>代理人訂約／違背特約</td><td>代理人須<b>載明代訂意旨</b>；違背特約即使<b>危險已發生</b>仍可<b>解除</b></td></tr>
+        <tr><td>分攤原則</td><td>又稱攤派原則；<b>人壽、年金不適用</b></td></tr>
+        <tr><td>§105 撤銷同意／§64 修法</td><td>撤銷須<b>書面通知</b>（逕在保單更改無效），視為要保人<b>終止</b>；§64 採<b>從舊從輕</b></td></tr>
+      </table></div>
+      <div class="mem"><b>圖像記法：</b>合作社一定分紅、公司可分可不分；騙我或違背特約一律「解除」；人壽與年金不適用分攤原則。</div>
+      <p class="go"><a href="drill.html?q=277,308,276,325,496,455,503,520,536,524&n=考前30分-契約與保險法總則&m=quiz">刷這組 10 題</a></p>
+    </div>
+  </details>
 </div>
 
 <!-- 受益人 -->
