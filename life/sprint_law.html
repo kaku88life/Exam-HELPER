@@ -12,7 +12,7 @@ body{font-family:'Noto Sans TC','Segoe UI',system-ui,sans-serif;background:var(-
 .wrap{max-width:640px;margin:0 auto;padding:14px 14px 60px}
 h2{font-size:1.02em;margin:22px 0 7px;line-height:1.45}
 h2 .n{display:block;font-size:.68em;color:var(--mt);font-weight:400;margin-top:2px}
-h3{font-size:.95em;margin:16px 0 6px;border-left:4px solid var(--cy);padding-left:9px}
+h3{font-size:.95em;margin:16px 0 6px;color:var(--tx)}
 p{margin:6px 0}
 b{color:var(--cy)}
 .lead{font-size:.82em;color:var(--mt);margin-bottom:10px}
@@ -29,9 +29,9 @@ th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--cd);vertical
 tr:last-child td{border-bottom:0}
 th{color:var(--mt);background:#eef1ee;font-weight:600}
 td:first-child{white-space:nowrap}
-.trap{background:var(--rd2);border-left:3px solid var(--rd);padding:9px 12px;border-radius:0 8px 8px 0;margin:8px 0;font-size:.86em}
+.trap{background:var(--rd2);border:1px solid #e6c6c2;padding:9px 12px;border-radius:8px;margin:8px 0;font-size:.86em}
 .trap b{color:var(--rd)}
-.case{background:var(--ac2);border-left:3px solid var(--cy);padding:10px 12px;border-radius:0 8px 8px 0;margin:8px 0;font-size:.88em;display:flex;flex-direction:column;gap:6px}
+.case{background:var(--ac2);border:1px solid #c5ddd8;padding:10px 12px;border-radius:8px;margin:8px 0;font-size:.88em;display:flex;flex-direction:column;gap:6px}
 .case .lab{font-size:.78em;font-weight:800;color:var(--cy);letter-spacing:.06em}
 .case p{margin:0}
 .case ul{padding-left:18px;margin:0}
@@ -75,7 +75,7 @@ td:first-child{white-space:nowrap}
 .opt.is-pick{border:2px dashed var(--rd);background:var(--rd2);padding:8px 10px}
 .opt.is-pick .on{color:var(--rd)}
 .opt:disabled{cursor:default}
-.why{margin:0;font-size:.84em;border-left:3px solid var(--vi);background:rgba(49,95,148,.06);padding:8px 10px;border-radius:0 6px 6px 0}
+.why{margin:0;font-size:.84em;border:1px solid #cfdbe8;background:rgba(49,95,148,.05);padding:8px 10px;border-radius:7px}
 .why .lab{font-weight:800;margin-right:4px}
 .q.right .why .lab{color:var(--gn)} .q.wrong .why .lab{color:var(--rd)}
 .empty{color:var(--mt);font-size:.82em;padding:6px 0}
@@ -108,9 +108,9 @@ details.c30[open]>summary::after{transform:rotate(180deg);color:var(--cy)}
 .c30-bd td:first-child{white-space:normal}
 .vs{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:6px 0}
 .vs>div{border:1px solid var(--cd);border-radius:8px;padding:8px 9px;background:var(--sf);font-size:.88em;line-height:1.55}
-.vs .va{border-top:3px solid var(--cy)}
-.vs .vb{border-top:3px solid var(--yw)}
-.vs .vc{border-top:3px solid var(--rd)}
+.vs .va{background:#fafcfb}
+.vs .vb{background:#fcfbf8}
+.vs .vc{background:#fdf9f9}
 .vs .vt{font-weight:800;font-size:.92em;margin-bottom:4px;color:var(--tx)}
 .vs .va .vt{color:var(--cy)}
 .vs .vb .vt{color:var(--yw)}
@@ -120,7 +120,7 @@ details.c30[open]>summary::after{transform:rotate(180deg);color:var(--cy)}
 .fstep .fb{flex:0 0 auto;background:var(--ac2);color:var(--cy);font-weight:800;border-radius:6px;padding:2px 7px;font-size:.86em;white-space:nowrap}
 .fstep.warn .fb{background:var(--rd2);color:var(--rd)}
 .fstep.yw .fb{background:var(--yl);color:var(--yw)}
-.mem{background:var(--yl);border-left:3px solid var(--yw);padding:7px 10px;border-radius:0 7px 7px 0;font-size:.86em;margin:8px 0 4px;line-height:1.55}
+.mem{background:var(--yl);border:1px solid #ebd99f;padding:7px 10px;border-radius:8px;font-size:.86em;margin:8px 0 4px;line-height:1.55}
 .mem b{color:var(--yw)}
 @media(max-width:390px){.vs{grid-template-columns:1fr}}
 @media(max-width:600px){td:nth-child(2):not(:last-child){min-width:7em}}
@@ -155,7 +155,7 @@ details.c30[open]>summary::after{transform:rotate(180deg);color:var(--cy)}
 </div>
 
 <!-- 考前30分鐘看這些 -->
-<h2 id="cram30">⚡ 考前 30 分鐘看這些<span class="n">法規 7 大高頻易混考點 · 圖表與口訣總整理</span></h2>
+<h2 id="cram30">考前 30 分鐘看這些<span class="n">法規 7 大高頻易混考點 · 圖表與口訣總整理</span></h2>
 <div class="c30-box" id="cram30-box">
   <div class="c30-bar">
     <span class="sub">點卡片展開對照表與口訣，可直接一鍵刷該組題目</span>
